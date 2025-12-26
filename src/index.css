@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Earthy Nature Palette */
+    --background: 40 33% 97%;
+    --foreground: 25 25% 15%;
+
+    --card: 40 30% 95%;
+    --card-foreground: 25 25% 15%;
+
+    --popover: 40 33% 97%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Deep Forest Green */
+    --primary: 145 45% 25%;
+    --primary-foreground: 40 33% 97%;
+
+    /* Warm Terracotta */
+    --secondary: 25 55% 45%;
+    --secondary-foreground: 40 33% 97%;
+
+    /* Golden Honey */
+    --accent: 40 80% 55%;
+    --accent-foreground: 25 25% 15%;
+
+    --muted: 40 20% 90%;
+    --muted-foreground: 25 15% 45%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 40 25% 85%;
+    --input: 40 25% 85%;
+    --ring: 145 45% 25%;
+
+    --radius: 0.75rem;
+
+    /* Custom Design Tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(145 45% 20% / 0.9), hsl(25 55% 35% / 0.85));
+    --gradient-card: linear-gradient(180deg, hsl(40 33% 97%), hsl(40 30% 94%));
+    --gradient-accent: linear-gradient(135deg, hsl(40 80% 55%), hsl(25 55% 45%));
+    
+    --shadow-soft: 0 4px 20px hsl(25 25% 15% / 0.08);
+    --shadow-card: 0 8px 30px hsl(25 25% 15% / 0.1);
+    --shadow-elevated: 0 20px 50px hsl(25 25% 15% / 0.15);
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Nunito', sans-serif;
+
+    --sidebar-background: 40 30% 95%;
+    --sidebar-foreground: 25 25% 15%;
+    --sidebar-primary: 145 45% 25%;
+    --sidebar-primary-foreground: 40 33% 97%;
+    --sidebar-accent: 40 20% 90%;
+    --sidebar-accent-foreground: 25 25% 15%;
+    --sidebar-border: 40 25% 85%;
+    --sidebar-ring: 145 45% 25%;
+  }
+
+  .dark {
+    --background: 25 25% 10%;
+    --foreground: 40 33% 95%;
+
+    --card: 25 25% 14%;
+    --card-foreground: 40 33% 95%;
+
+    --popover: 25 25% 12%;
+    --popover-foreground: 40 33% 95%;
+
+    --primary: 145 50% 45%;
+    --primary-foreground: 25 25% 10%;
+
+    --secondary: 25 45% 55%;
+    --secondary-foreground: 40 33% 97%;
+
+    --accent: 40 75% 50%;
+    --accent-foreground: 25 25% 10%;
+
+    --muted: 25 20% 20%;
+    --muted-foreground: 40 20% 65%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 40 33% 97%;
+
+    --border: 25 20% 22%;
+    --input: 25 20% 22%;
+    --ring: 145 50% 45%;
+
+    --sidebar-background: 25 25% 12%;
+    --sidebar-foreground: 40 33% 95%;
+    --sidebar-primary: 145 50% 45%;
+    --sidebar-primary-foreground: 25 25% 10%;
+    --sidebar-accent: 25 20% 18%;
+    --sidebar-accent-foreground: 40 33% 95%;
+    --sidebar-border: 25 20% 22%;
+    --sidebar-ring: 145 50% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  .card-nature {
+    @apply bg-card rounded-xl border border-border/50 shadow-soft transition-all duration-300;
+  }
+
+  .card-nature:hover {
+    @apply shadow-elevated -translate-y-1;
+  }
+
+  .btn-natural {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-elevated hover:-translate-y-0.5;
+  }
+
+  .btn-secondary-natural {
+    @apply bg-secondary text-secondary-foreground px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-elevated hover:-translate-y-0.5;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .badge-natural {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-left {
+    animation: slideLeft 0.6s ease-out forwards;
+  }
+
+  .animate-slide-right {
+    animation: slideRight 0.6s ease-out forwards;
+  }
+
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
