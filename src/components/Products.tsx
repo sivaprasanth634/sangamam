@@ -92,19 +92,19 @@ const Products = () => {
           {products.map((product, index) => (
             <div
               key={product.nameKey}
-              className={`group relative bg-card rounded-2xl overflow-hidden border border-border/50 shadow-soft hover:shadow-elevated transition-all duration-500 hover:-translate-y-2 ${
+              className={`group relative bg-card rounded-2xl group-hover:scale-105 overflow-hidden border border-border/50 shadow-soft hover:shadow-elevated transition-all duration-500 hover:-translate-y-2 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               {/* Product Image */}
-              <div className="relative h-48 overflow-hidden">
+              <div className="relative h-72 overflow-hidden bg-muted/20">
                 <img 
                   src={product.image} 
                   alt={t(product.nameKey)}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="w-full h-full object-contain"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent pointer-events-none" />
               </div>
 
               {/* Content */}
